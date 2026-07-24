@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GITM Portal | Login</title>
+    <style>
+        :root { 
+            --primary: #003366; 
+            --accent: #ffcc00; 
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0;
+            height: 100vh;
+            display: flex; 
+            gap : 40px;
+            justify-content: center; 
+            align-items: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),  /* Background image */
+                        url('https://img.studyclap.com/img/institute/college/original/3670/gitm-lucknow-campus-view-53e708.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+            .login-container1 { 
+            background: rgba(255, 255, 255, 0.95); /* Slight transparency */
+            padding: 40px; 
+            border-radius: 12px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3); 
+            width: 90%; 
+            max-width: 400px; 
+            text-align: center; 
+            border-top: 6px solid var(--primary); 
+            backdrop-filter: blur(8px); /* Blur effect behind the card */
+        }
+
+        .login-container { 
+            background: rgba(255, 255, 255, 0.95); /* Slight transparency */
+            padding: 40px; 
+            border-radius: 12px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3); 
+            
+            max-width: 400px; 
+            text-align: center; 
+            border-top: 6px solid var(--primary); 
+            backdrop-filter: blur(8px); /* Blur effect behind the card */
+        }
+
+        .logo-placeholder { 
+            width: 80px; 
+            height: 80px; 
+            background: #fff; 
+            border: 2px solid #0a0a0a;
+            border-radius: 50%; 
+            margin: 0 auto 20px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-weight: bold; 
+            color: var(--primary);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        h2 { 
+            color: var(--primary); 
+            margin-bottom: 5px; 
+            font-size: 1.8rem;
+        }
+
+        p.subtitle {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+        }
+        p.subtitle1 {
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        input { 
+            width: 100%; 
+            padding: 14px; 
+            margin-bottom: 15px; 
+            border: 1px solid #161515; 
+            border-radius: 8px; 
+            box-sizing: border-box; 
+            font-size: 1rem; 
+            transition: 0.3s;
+        }
+
+        input:focus { 
+            border-color: var(--primary); 
+            outline: none; 
+            box-shadow: 0 0 8px rgba(0,51,102,0.2); 
+        }
+
+        .login-btn { 
+            width: 100%; 
+            padding: 14px; 
+            background: var(--primary); 
+            color: white; 
+            border: none; 
+            border-radius: 8px; 
+            font-size: 1rem; 
+            font-weight: bold; 
+            cursor: pointer; 
+            transition: 0.3s; 
+            margin-top: 10px;
+        }
+
+        .login-btn:hover { 
+            background: #002244; 
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .footer-text { 
+            font-size: 0.85rem; 
+            color: #555; 
+            margin-top: 25px; 
+        }
+
+        .footer-text a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-container1">
+    <div class="logo-placeholder">GITM</div>
+    <h2>Edu-Wave</h2>
+    <p class = "subtitle1">Faculty-Login</p>
+    <p class="subtitle">Access your GITM Dashboard</p>
+    
+    <form action="/home1"> 
+        <input type="text" placeholder="University Roll No." required pattern="[0-9]{10,15}" title="Please enter a valid Password">
+        <input type="password" placeholder="Password" required>
+        <button type="submit" class="login-btn">Sign In</button>
+    </form>
+    
+    <p class="footer-text">
+        Forgot Password? <br>
+        <a href="#">Contact College Administrator</a>
+    </p>
+</div>
+
+
+<div class="login-container">
+    <div class="logo-placeholder">GITM</div>
+    <h2>Edu-Wave</h2>
+    <p class = "subtitle1">Student-Login</p>
+    <p class="subtitle">Access your GITM Dashboard</p>
+    
+    <form action="/home"> 
+        <input type="text" placeholder="University Roll No." required pattern="[0-9]{10,15}" title="Please enter a valid Roll Number">
+        <input type="password" placeholder="Password" required>
+        <button type="submit" class="login-btn">Sign In</button>
+    </form>
+    
+    <p class="footer-text">
+        Forgot Password? <br>
+        <a href="#">Contact College Administrator</a>
+    </p>
+</div>
+
+</body>
+</html>

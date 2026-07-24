@@ -1,0 +1,32 @@
+[
+  {
+    "id": "c713cf6c34674e93b74c65ec1d2141e0",
+    "institutes": "GITM",
+    "students": "120",
+    "companies": "10",
+    "jobs": "50",
+    "placement_drives": "4",
+    "job_openings": "60",
+    "applications": "240",
+    "students_placed": "95",
+    "highest_package": "12LPA",
+    "average_package": "6.5LPA", 
+    "median_package": "5.8LPA",
+    "lowest_package": "3.5LPA"
+  },
+  {
+    "id": "4caed5eba6ed4b789e2d050e149596e5",
+    "institutes": "GITM",
+    "students": "600",
+    "companies": "15",
+    "jobs": "25",
+    "placement_drives": "14",
+    "job_openings": "250",
+    "applications": "1000",
+    "students_placed": "200",
+    "highest_package": "1400000",
+    "average_package": "600000 - 500000",
+    "median_package": "900000 - 800000",
+    "lowest_package": "350000"
+  }
+]

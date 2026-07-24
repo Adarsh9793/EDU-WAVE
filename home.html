@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GITM | Student Dashboard</title>
+    <style>
+        :root { 
+            --primary: #003366; 
+            --gold: #ffcc00; 
+            --bg: #f4f7f9; 
+            --white: #ffffff;
+        }
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg); 
+            color: #333; 
+            
+        }
+
+        main.page-main {
+            flex: 1;
+        }
+        
+        /* --- Header Section --- */
+        header {
+                background: var(--white);
+                color: var(--primary);
+                padding: 10px 5%; 
+                display: flex; 
+                justify-content: space-between; 
+                align-items: center; 
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
+                border-bottom: 4px solid var(--primary);
+            }   
+        
+
+            
+            h1 {
+                margin-bottom: 20px;
+            }
+            
+            .stats-grid {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 20px;
+            }
+            
+            .card {
+                background: white;
+                padding: 20px;
+                border-radius: 15px;
+                box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+                font-size: 18px;
+                font-weight: 600;
+            }
+            
+            .card span {
+                display: block;
+                margin-top: 10px;
+                color: orange;
+                font-size: 28px;
+            }
+            
+            .package-grid {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 20px;
+                margin-top: 30px;
+            }
+            
+            .package-card {
+                background: linear-gradient(135deg,#2563eb,#3b82f6);
+                color: white;
+                padding: 20px;
+                border-radius: 20px;
+                text-align: center;
+            }
+            
+            .package-card span {
+                display: block;
+                margin-top: 10px;
+                font-size: 28px;
+                font-weight: bold;
+            }
+            
+            .charts {
+                display: grid;
+                grid-template-columns: 1fr 2fr;
+                gap: 20px;
+                margin-top: 30px;
+            }
+            
+            .chart-box {
+                background: white;
+                padding: 20px;
+                border-radius: 20px;
+                box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+            }
+            
+
+            .header-text h1 {
+                font-size: 42px;
+                font-weight: 800;
+                margin: 0;
+                letter-spacing: 1px;
+
+                background: linear-gradient(90deg, #ffffff, #93c5fd);
+
+
+                text-shadow: 0 0 15px rgba(255,255,255,0.25);
+            }
+
+            .header-text p {
+                margin-top: 12px;
+                font-size: 17px;
+                color: #e0f2fe;
+                font-weight: 500;
+                letter-spacing: 1px;
+            }  
+            .header-text {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+            
+                text-align: center;
+                padding: 25px 30px;
+                margin: 0 20px;
+                border-radius: 18px;
+                
+                background: rgba(255, 255, 255, 0.08);
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255,255,255,0.15);
+                box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            }
+
+            
+
+        .logo-section { display: flex; align-items: center; gap: 20px; }
+        .gitm-logo { height: 100px; width: auto; object-fit: contain; }
+        .system-name { font-weight: 800; font-size: 2.5rem; color: var(--primary); }
+        .system-name1 { font-size: 0.7rem; color: #c01313; border: 1px solid #c01313; padding: 2px 5px; margin-top: 5px; display: inline-block; border-radius: 5px; text-transform: uppercase; font-weight: 600; }
+
+        .user-info { text-align: right; font-size: 0.9rem;  padding-left: 15px; }
+
+        /* --- Sub-Navigation Bar --- */
+        .sub-nav {
+            background: var(--primary);
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .nav-item {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 8px 20px;
+            border-radius: 20px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: var(--gold);
+            color: var(--primary);
+        }
+
+        /* --- Content Management --- */
+
+
+        .tab-content { display: none; padding: 40px 5%; max-width: 1200px; margin: 0 auto; }
+        .tab-content.active { display: block; animation: fadeIn 0.5s ease; margin: 0 auto;    }
+      
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .section-header { text-align: center; margin-bottom: 40px; }
+        .section-header h2 { font-size: 2rem; color: var(--primary); position: relative; padding-bottom: 15px; }
+        .section-header h2::after { content: ''; width: 60px; height: 5px; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); }
+        
+
+
+        /* AI Placeholder Styling */
+        .ai-box { background: white; padding: 40px; border-radius: 15px; text-align: center; border: 2px dashed var(--primary); }
+
+        /* Memory Placeholder Styling */
+        .memory-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
+        .mem-img { width: 100%; height: 200px; background: #ddd; border-radius: 10px; object-fit: cover; }
+
+       
+        
+        .authority-grid { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); /* Forces exactly 2 columns on large screens */
+            gap: 25px; 
+            align-items: stretch;
+        }
+
+        .auth-card { 
+            background: white; 
+            border-radius: 15px; 
+            display: flex; 
+            overflow: hidden; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); 
+            transition: 0.3s;
+            height: 100%; /* Ensures both cards are the same height */
+        }
+
+        .auth-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,51,102,0.1); }
+
+        .auth-img { 
+            width: 180px; 
+            min-width: 180px; 
+            height: 230px; 
+            object-fit: cover; 
+        }
+
+        .auth-body { 
+            padding: 20px; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+        }
+
+        .auth-title { 
+            color: var(--primary); 
+            font-weight: bold; 
+            font-size: 0.75rem; 
+            text-transform: uppercase; 
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .auth-name { font-size: 1.3rem; margin: 0 0 10px 0; color: #222; }
+        
+
+        
+        .section-sub-header {
+            padding-top: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center
+
+            }
+
+        .section-sub-header  img{
+            width: 49.243vw ;
+            height: 66.488vh;
+            border-radius: 15px;}
+
+        .section-sub-header div{
+            padding-left: 50px;
+        }
+
+        .section-sub-header h3 {
+            font-size: 36px;
+            font-family: 'Bebas Neue', sans-serif;
+            color: var(--primary);}
+
+        .section-sub-header p {
+            padding-top: 20px;
+            font-size: 20px;
+            font-family: 'Open Sans', sans-serif;
+            padding-bottom: 30px;
+        }
+
+                /* General Styling */
+  
+
+        h2 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+
+
+        /* Image Styling */
+        .mem-img {
+            width: 100%;
+            height: 200px; /* Fixed height for uniformity */
+            object-fit: cover; /* Prevents stretching */
+            border-radius: 12px 12px 0 0;
+            transition: transform 0.3s ease;
+        }
+
+        
+            /* Layout Container */
+        .section-container {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #f9f9f9; /* Light background to separate from chatbot */
+        }
+
+        .main-header h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1a1a1b;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Individual Section Styling */
+        .gallery-section {
+            margin-bottom: 60px;
+        }
+
+        .section-header h3 {
+            font-size: 1.8rem;
+            color: #0b0b0b; /* Matching your chatbot primary color */
+           
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+
+        .section-header p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        /* Grid System */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* Card Design */
+        .gallery-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        }
+
+        /* Image Handling - Essential for Different Sizes */
+        .mem-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover; /* This clips images to fit the box without stretching */
+            display: block;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        /* Caption Styling */
+        .gallery-card p {
+            padding: 15px;
+            margin: 0;
+            text-align: center;
+            font-weight: 600;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 600px) {
+            .grid-layout {
+                grid-template-columns: 1fr; /* Single column on small phones */
+            }
+            
+            .main-header h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        .chat-container { max-width: 800px; margin: auto; height: 100vh; display: flex; flex-direction: column; border: 1px solid #202123; }
+        .header { padding: 20px; background: var(--panel); text-align: center; font-size: 1.2rem; border-bottom: 1px solid #4d4d4f; }
+        .messages-area { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 15px; color: white; }
+        
+        .msg { max-width: 80%; padding: 12px 16px; border-radius: 15px; line-height: 1.5; font-size: 15px; }
+        .user { align-self: flex-end; background: var(--primary); color: white; border-bottom-right-radius: 2px; }
+        .bot { align-self: flex-start; background: #444654; border-bottom-left-radius: 2px; }
+
+        .input-container { padding: 20px; background: var(--panel); display: flex; gap: 10px; }
+        input { flex: 1; padding: 14px; border-radius: 8px; border: 1px solid #565869; background: #5f5f68; color: white; outline: none; }
+        button { padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .btn-send { background: var(--primary); color: white; }
+        .btn-voice { background: #565869; color: white; font-size: 1.2rem; }
+        button:hover { opacity: 0.8; }
+        
+        .typing { font-style: italic; color: #9aa0a6; font-size: 13px; display: none; }
+
+
+        
+                /* RESET */
+
+
+
+        /* BODY */
+
+
+        /* CONTAINER */
+
+
+        #academic {
+            padding: 30px;
+            background: #eef2ff;
+            min-height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .academic-portal {
+            width: 90%;
+            margin: auto;
+        }
+
+        /* Header */
+        .main-header2{
+            width: calc(100% - 80px);   /* Equal space on left & right */
+            margin: 25px auto;
+            padding: 25px 40px;
+            box-sizing: border-box;
+
+            background: linear-gradient(135deg,#3366ff,#2446d8);
+            border-radius: 28px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+
+
+        .main-header2 img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            background: white;
+            padding: 8px;
+            border-radius: 15px;
+        }
+        .header-text {
+            flex: 1;
+            text-align: center;
+            padding: 25px 40px;
+            margin: 0 20px;
+            border-radius: 20px;
+
+            background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.08));
+            backdrop-filter: blur(10px);
+
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+
+            transition: all 0.3s ease;
+        }
+
+        .header-text:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(37,99,235,0.25);
+        }
+        .header-text h1 {
+            font-size: 42px;
+            font-weight: 800;
+            color: white;
+            margin: 0;
+            letter-spacing: 1px;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.25);
+        }
+
+        .header-text p {
+            margin-top: 10px;
+            font-size: 17px;
+            color: #e0f2fe;
+            font-weight: 500;
+        }
+
+
+        /* Buttons */
+        .primary-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-main {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 15px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-main:hover {
+            background: white;
+            color: #2563eb;
+        }
+
+        /* Sections */
+        #course-list,
+        #year-list,
+        #branch-list,
+        #notes-list {
+            background: white;
+            padding: 40px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        #course-list h3,
+        #year-list h3,
+        #branch-list h3,
+        #notes-list h3 {
+            text-align: center;
+            font-size: 34px;
+            color: #1e293b;
+            margin-bottom: 35px;
+        }
+
+        /* Course Grid */
+        .course-grid,
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .course-grid button,
+        .grid button {
+            padding: 22px;
+            border: none;
+            border-radius: 18px;
+            background: #f8fafc;
+            font-size: 20px;
+            font-weight: 600;
+            color: #1e293b;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .course-grid button:hover,
+        .grid button:hover {
+            transform: translateY(-5px);
+            background: #eff6ff;
+            box-shadow: 0 8px 20px rgba(37,99,235,0.15);
+        }
+
+        /* Notes */
+        #file-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        #file-links li {
+            background: #f8fafc;
+            padding: 18px;
+            margin-bottom: 15px;
+            border-radius: 14px;
+            border-left: 5px solid #2563eb;
+        }
+
+        #file-links li a {
+            text-decoration: none;
+            color: #1e293b;
+            font-weight: 500;
+        }
+
+        /* Back Button */
+        .back-btn {
+            margin-top: 25px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 12px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* Images Section */
+        .Edu-image {
+            width: 90%;
+            margin: 40px auto;
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+        }
+
+        .image-content {
+            flex: 1;
+        }
+
+        .image-content img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .image-content img:hover {
+            transform: scale(1.03);
+        }
+
+        /* Hidden */
+        .hidden {
+            display: none;
+        }
+
+        /* Responsive adjustment for very small screens */
+        @media (max-width: 600px) {
+            .image-content {
+                min-width: 100%;
+                height: 250px;
+            }
+        }
+
+        .file-list {
+        list-style: none;
+        padding: 0;
+        }
+
+        .file-card {
+            display: flex;
+            align-items: center;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            transition: 0.2s;
+        }
+
+        .file-card:hover {
+            border-color: #4f46e5;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.1);
+        }
+
+        .file-info {
+            display: flex;
+            flex-direction: column;
+            margin-left: 15px;
+            text-align: left;
+        }
+
+        .file-name {
+            font-weight: 600;
+            color: #1f2937;
+            font-size: 14px;
+        }
+
+        .download-link {
+            color: #4f46e5;
+            text-decoration: none;
+            font-size: 13px;
+            margin-top: 4px;
+            font-weight: bold;
+        }
+
+        .download-link:hover {
+            text-decoration: underline;
+        }
+
+        .icon {
+            font-size: 24px;
+        }
+
+                /* Topbar */
+ 
+
+        /* Sidebar */
+        .sidebar{
+            width:250px;
+            height:100vh;
+            
+            position:fixed;
+            top:60px;
+            left:0;
+            color:white;
+        }
+
+        .sidebar ul{
+            list-style:none;
+        }
+
+        .sidebar li{
+            padding:18px 25px;
+            cursor:pointer;
+        }
+
+       
+
+        /* Main Content */
+        .main-content{
+            margin-left:270px;
+            margin-top:80px;
+            padding:30px;
+        }
+
+        .search-box{
+            margin:20px 0;
+            display:flex;
+            gap:10px;
+        }
+
+        .search-box input{
+            width:300px;
+            padding:10px;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        .search-box button{
+            padding:10px 20px;
+            
+            color:white;
+            border:none;
+            border-radius:5px;
+        }
+
+        /* Table */
+        table{
+            width:100%;
+            background:white;
+            border-collapse:collapse;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
+        table th{
+           
+            color:white;
+            padding:15px;
+        }
+
+        table td{
+            padding:15px;
+            border-bottom:1px solid #ddd;
+        }
+
+        .view-btn{
+            background:#1976d2;
+            color:white;
+            border:none;
+            padding:8px 15px;
+            border-radius:5px;
+        }
+
+        /* Priority */
+        .urgent{
+            color:red;
+            font-weight:bold;
+        }
+
+        .important{
+            color:orange;
+            font-weight:bold;
+        }
+
+        .normal{
+            color:green;
+            font-weight:bold;
+        }
+
+        .topbar {
+            background: #1565c0;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .notification-box {
+            position: relative;
+            font-size: 28px;
+        }
+
+        .badge-count {
+            position: absolute;
+            top: -5px;
+            right: -10px;
+            background: red;
+            color: white;
+            border-radius: 50%;
+            padding: 4px 8px;
+            font-size: 12px;
+        }
+
+        #circular {
+            padding: 30px;
+            background: #f8fafc;
+        }
+
+        .dashboard-header h1 {
+            color: #1e293b;
+        }
+
+        .dashboard-header p {
+            color: #64748b;
+        }
+
+
+
+        .stats-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            flex: 1;
+            background: white;
+            color: #1e293b;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .urgent-card {
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+        }
+
+        .important-card {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+        }
+
+        .normal-card {
+            background: linear-gradient(135deg, #d1fae5, #9ff0d0);
+        }
+        .main-content {
+            width: calc(98% - 40px);
+            margin: 20px auto;
+            background: linear-gradient(145deg, #ffffff, #f8fafc);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 
+                0 10px 30px rgba(0,0,0,0.08),
+                0 2px 8px rgba(37,99,235,0.05);
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+        }
+        .topbar { 
+            width: 97%;
+            padding: 18px 30px; 
+            background: linear-gradient(90deg, #2563eb, #1d4ed8); 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-radius: 18px; 
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2); 
+            margin-bottom: 30px; 
+        }
+
+        .topbar h2 {
+            color: white;
+            font-size: 34px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin: 0;
+        }
+
+
+        .top-left p {
+            color: #dbeafe;
+            font-size: 14px;
+        }
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+     /* Theme Button */
+        .theme-btn {
+            width: 45px;
+            height: 45px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .theme-btn:hover {
+            background: rgba(255,255,255,0.35);
+            transform: rotate(25deg);
+        }
+        .notification-box {
+            position: relative;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.18);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+            backdrop-filter: blur(12px);
+            transition: 0.3s;
+        }
+
+        .notification-box:hover {
+            transform: translateY(-3px);
+            background: rgba(255,255,255,0.28);
+        }
+        /* Notification */
+
+
+        .bell {
+            font-size: 22px;
+        }
+        .badge-count {
+            position: absolute;
+            top: -4px;
+            right: -2px;
+            background: #ef4444;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(239,68,68,0.4);
+        }
+
+
+        /* Profile */
+        .profile-box img {
+            width: 100px;
+            height: 100px;
+            border-radius: 10%;
+            border: 2px solid white;
+            cursor: pointer;
+        }
+        .pulse {
+            animation: pulse 0.8s ease;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+            100% { transform: scale(1); }
+        }
+
+
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+        }
+        .search-box input {
+            width: 350px;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            background: #f8fafc;
+        }
+        button {
+            background: linear-gradient(90deg, #2563eb, #3b82f6);
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        table {
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border-radius: 18px;
+    }
+        table th {
+            background: linear-gradient(90deg, #1e40af, #2563eb);
+            color: white;
+            padding: 18px;
+        }
+        table td {
+            padding: 18px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        table tr:hover {
+            background: #eff6ff;
+        }
+        .urgent {
+            color: #dc2626;
+            font-weight: 700;
+        }
+
+        .important {
+            color: #f59e0b;
+            font-weight: 700;
+        }
+
+        .normal {
+            color: #16a34a;
+            font-weight: 700;
+        }
+
+      
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            width: 50%;
+            background: white;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .dark {
+            background: #121212;
+            color: white;
+        }
+
+        .dashboard {
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .card span {
+            display: block;
+            margin-top: 10px;
+            color: orange;
+            font-size: 28px;
+        }
+
+        .package-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .package-card {
+            background: linear-gradient(135deg,#2563eb,#3b82f6);
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .package-card span {
+            display: block;
+            margin-top: 10px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .charts {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .chart-box {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+        }
+        .career-section {
+            margin-top: 40px;
+            text-align: center;
+            padding: 40px 20px;
+            background: #f8fafc;
+            border-radius: 20px;
+        }
+
+        .career-section h1 {
+            color: #e11d48;
+            font-size: 40px;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .career-section h2 {
+            color: #1e293b;
+            font-size: 28px;
+            margin-bottom: 40px;
+        }
+
+        .career-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .career-card {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            transition: 0.3s;
+        }
+
+        .career-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .career-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .career-card h3 {
+            margin: 20px 0;
+            font-size: 28px;
+        }
+
+        .career-card p {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+       
+        footer {
+        background-color: #002244;
+        color: white;
+        font-family: 'Segoe UI', sans-serif;
+        
+
+    }
+
+    /* Back to Top Panel */
+    .foot-panel1 {
+        background-color: #003366;
+        height: 50px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .foot-panel1:hover {
+        background-color: #004488;
+        color: var(--gold); /* Highlights text on hover */
+    }
+
+    /* Arrow icon for Back to Top */
+    .foot-panel1::before {
+        
+        margin-right: 10px;
+        font-size: 0.7rem;
+    }
+
+    /* Main Links Panel */
+    .foot-panel2 {
+        display: flex;
+        justify-content: space-evenly;
+        padding: 50px 10%;
+        flex-wrap: wrap; /* Ensures it looks good on smaller screens */
+    }
+
+    ul { list-style: none; margin: 20px; padding: 0; }
+
+    ul p {
+        font-weight: 700;
+        font-size: 1.1rem;
+         /* Gold color ffcc00*/
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    ul a {
+        display: block;
+        font-size: 0.9rem;
+        margin-top: 10px;
+        color: #cccccc;
+        text-decoration: none;
+        transition: 0.2s;
+    }
+
+    ul a:hover {
+        color: white;
+        text-decoration: underline;
+    }
+
+    /* Logo and Copyright Panels */
+    .foot-panel3 {
+        border-top: 1px solid rgba(255,255,255,0.1);
+        height: 100px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .footer-logo {
+        height: 60px;
+        filter: brightness(0) invert(1);
+    }
+
+    .foot-panel4 {
+        background-color: #001a33;
+        padding: 25px 0;
+        text-align: center;
+    }
+
+    .pages a {
+        font-size: 0.8rem;
+        margin: 0 10px;
+        color: #aaa;
+        text-decoration: none;
+    }
+
+    .copy-right {
+        padding-top: 10px;
+        font-size: 0.75rem;
+        color: #888;
+    }
+
+    /* Smooth Scroll Behavior */
+    html {
+        scroll-behavior: smooth;
+    }
+
+
+
+        
+
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-section">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTI4f9ZBTJimIcpd9QGPlMgYfCi9h33zV83NAlUDOC5Mg&s&ec=121584908" alt="GITM Logo" class="gitm-logo">
+        <div>
+            <div class="system-name">GOEL INSTITUTE OF TECHNOLOGY & MANAGEMENT</div>
+            <div class="system-name1">Affiliated to AKTU | AKTU code: 360</div>
+        </div>
+    </div>
+    <div class="user-info">
+        Welcome, <strong>Student</strong> <br>
+        <small>Session: 2025-26</small>
+    </div>
+</header>
+
+<main class="page-main">
+
+<nav class="sub-nav">
+    <div id="nav-home" class="nav-item active" onclick="openTab(event, 'home')">Home Page</div>
+    <div id="nav-memory" class="nav-item" onclick="openTab(event, 'memory')">College Memory</div>
+    <div id="nav-ai" class="nav-item" onclick="openTab(event, 'ai')">AI Assistance</div>
+    <div id="nav-academic" class="nav-item" onclick="openTab(event, 'academic')">Academic Term</div>
+    <div id = "nav-circular" class="nav-item" onclick="openTab(event, 'circular')">Goel Circular</div>
+    <div id = "nav-achievement" class = "nav-item" onclick="openTab(event, 'achievement')">GITM Achievements & Placements</div>
+
+</nav>
+
+
+<div id="home" class="tab-content active">
+    <div class="section-header">
+        <h2>The Mentors Who Shape Feature</h2>
+    </div>
+    <div class="authority-grid">
+        <div class="auth-card">
+            <img src="https://gitm.goel.edu.in/wp-content/uploads/2025/10/cm.jpeg" class="auth-img" alt="Chairman GITM">
+            <div class="auth-body">
+                <span class="auth-title">CHAIRMAN</span>
+                <h3 class="auth-name">Er. Mahesh Kumar Goel</h3>
+                <p class="auth-desc">"Providing a world-class environment for technical education and shaping the future of our youth."</p>
+            </div>
+        </div>
+        
+        <div class="auth-card">
+            <img src="https://gitm.goel.edu.in/wp-content/uploads/2025/10/WhatsApp-Image-2025-09-26-at-12.36.00-PM-300x300-1.jpeg" class="auth-img" alt="Vice Chairperson GITM">
+            <div class="auth-body">
+                <span class="auth-title">VICE CHAIRPERSON</span>
+                <h3 class="auth-name">Mrs. Neelam Agrawal</h3>
+                <p class="auth-desc">"Dedicated to promoting academic excellence and student welfare."</p>
+            </div>
+        </div>
+
+        <div class="auth-card">
+            <img src="https://gitm.goel.edu.in/wp-content/uploads/2025/10/ceo-1.jpeg" class="auth-img" alt="CEO GITM">
+            <div class="auth-body">
+                <span class="auth-title">Chief Executive Officer</span>
+                <h3 class="auth-name">Samarth Goel</h3>
+                <p class="auth-desc">"Leading the institution with vision and commitment to excellence."</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-sub-header">
+        <img src="https://gitm.goel.edu.in/wp-content/uploads/2025/12/DSC06483A-1-2048x1275.jpg" alt="Director GITM" class="director-img">
+        <div class="auth-body2">
+            <span class="auth-title">DIRECTOR</span>
+            <h3 class="auth-name">Dr. Rishi Asthana</h3>
+            <p>Goel Institute of Technology and Management is on a fascinating path of growth and development. As it has completed 13 years of its establishment, it has evolved itself into one of the top technological institutes of the state.
+Starting with, B.Tech. Courses only, it has expanded to postgraduate programs in MBA, Mechanical Engineering, Electronics &amp; Communication Engineering, and Computer science and Engineering. It has also facilitated the students to enter at diploma level in Mechanical, Civil, and Electrical engineering disciplines. The faculty at the institute is a good blend of young and experienced academicians and dedicated supporting staffs who work hard to develop students not only technically but also develop their intrinsic skills for overall personality development.
+            </p>
+        </div>
+    </div>
+</div>
+
+
+<div id="memory" class="tab-content">
+    <div class="section-container">
+        <div class="main-header">
+            <h2>🎓 College Memory Gallery</h2>
+        </div>
+
+        <section class="gallery-section">
+            <div class="section-header">
+                <h3>College Campus View</h3>
+            </div>
+            <div class="grid-layout campus-grid">
+                <div class="gallery-card"><img src="https://www.collegebatch.com/static/clg-gallery/goel-institute-of-technology-management-lucknow-362185.webp" class="mem-img"></div>
+                <div class="gallery-card"><img src="https://www.collegebatch.com/static/clg-gallery/goel-institute-of-technology-management-lucknow-362189.webp" class="mem-img"></div>
+                <div class="gallery-card"><img src="https://cache.careers360.mobi/media/colleges/social-media/media-gallery/4381/2021/7/27/Campus%20View%20of%20Goel%20Institute%20of%20Technology%20and%20Management%20Lucknow_Campus-View.jpg" class="mem-img"></div>
+                <div class="gallery-card"><img src="https://www.collegebatch.com/static/clg-gallery/goel-institute-of-higher-studies-mahavidyalaya-lucknow-362211.webp" class="mem-img"></div>
+                <div class="gallery-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDyVsulruULqB3VQP2NiU4x8ucUTGk_ys1ww&s" class="mem-img"></div>
+                <div class="gallery-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRh8RjkrG1LvFfP3qowUDXp6jskPN-iD-1iLQ&s" class="mem-img"></div>
+                <div class="gallery-card"><img src="https://images.shiksha.com/mediadata/images/1744289824phpD0Gsui.jpeg" class="mem-img"></div>
+                <div class="gallery-card"><img src="https://content.jdmagicbox.com/v2/comp/lucknow/w3/0522px522.x522.230314114610.b9w3/catalogue/k-p-group-of-institution-sitapur-rd-lucknow-lucknow-colleges-70ynwp4gen.jpg" class="mem-img"></div>
+            </div>
+        </section>
+
+        <section class="gallery-section">
+            <div class="section-header">
+                <h3>College Labs & Practical Sessions</h3>
+            </div>
+            <div class="grid-layout lab-grid">
+                <div class="gallery-card"><img src="https://images.shiksha.com/mediadata/images/1683032210php1GOOQc.jpeg" class="mem-img"><p>Computer Lab</p></div>
+                <div class="gallery-card"><img src="https://images.shiksha.com/mediadata/images/1683033119phpodNT8Q.jpeg" class="mem-img"><p>Library</p></div>
+                <div class="gallery-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWvSQnGYm1N8YbORIlmoCN19i_AEyxe_PmUQ&s" class="mem-img"><p>Sessions</p></div>
+                <div class="gallery-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzhYF5x6NDEwn6KADyqZEJiuk841i6Vx6Q8g&s" class="mem-img"><p>Workshops</p></div>
+                <div class="gallery-card"><img src="https://images.shiksha.com/mediadata/images/1744289876phprb6ji1.jpeg" class="mem-img"><p>Practice Sessions</p></div>
+            </div>
+        </section>
+
+        <section class="gallery-section">
+            <div class="section-header">
+                <h3>Hostel Facilities</h3>
+                <p>Modern residential facilities for students.</p>
+            </div>
+            <div class="grid-layout hostel-grid">
+                <div class="gallery-card"><img src="https://s3.collegedisha.com/collegedisha/institutes/gallery/15386568527.webp" class="mem-img"><p>Boy's Room</p></div>
+                <div class="gallery-card"><img src="https://image-static.collegedunia.com/public/college_data/images/campusimage/1658490629DSC_4363.JPG" class="mem-img"><p>Dining Area</p></div>
+                <div class="gallery-card"><img src="https://image-static.collegedunia.com/public/college_data/images/campusimage/1744699159Hostel.JPG" class="mem-img"><p>Girl's Room</p></div>
+                <div class="gallery-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzhYF5x6NDEwn6KADyqZEJiuk841i6Vx6Q8g&s" class="mem-img"><p>Girl's Common Area</p></div>
+            </div>
+        </section>
+
+        <section class="gallery-section">
+            <div class="section-header">
+                <h3>Events and Activities</h3>
+            </div>
+            <div class="grid-layout event-grid">
+                <div class="gallery-card"><img src="https://gitm.goel.edu.in/wp-content/uploads/2026/03/DSC_5647.JPG-scaled.jpeg" class="mem-img"><p>Rhythem Devine</p></div>
+                <div class="gallery-card"><img src="https://gitm.goel.edu.in/wp-content/uploads/2026/03/DSC_5620.JPG-scaled.jpeg" class="mem-img"><p>Prize-Distribution</p></div>
+                <div class="gallery-card"><img src="https://cdn-ilehigh.nitrocdn.com/BGxrBbJVksFSOyUDWOaZUYLzeGAJsCdl/assets/images/optimized/rev-9f664d1/gitm.goel.edu.in/wp-content/uploads/2026/03/DSC_5741.JPG-2048x1365.jpeg" class="mem-img"><p>Achievement-Ceremony</p></div>
+                <div class="gallery-card"><img src="https://cdn-ilehigh.nitrocdn.com/BGxrBbJVksFSOyUDWOaZUYLzeGAJsCdl/assets/images/optimized/rev-9f664d1/gitm.goel.edu.in/wp-content/uploads/2026/03/DSC_5653.JPG-2048x1365.jpeg" class="mem-img"><p>Giving out Prizes</p></div>
+                <div class="gallery-card"><img src="https://cdn-ilehigh.nitrocdn.com/BGxrBbJVksFSOyUDWOaZUYLzeGAJsCdl/assets/images/optimized/rev-9f664d1/gitm.goel.edu.in/wp-content/uploads/2026/01/IMG-20240508-WA0174-2048x1152.jpg" class="mem-img"><p>Facilities</p></div>
+                <div class="gallery-card"><img src="https://cdn-ilehigh.nitrocdn.com/BGxrBbJVksFSOyUDWOaZUYLzeGAJsCdl/assets/images/optimized/rev-9f664d1/gitm.goel.edu.in/wp-content/uploads/2026/03/DSC_5895.JPG-2048x1365.jpeg" class="mem-img"><p>Celebration</p></div>
+                <div class="gallery-card"><img src="https://cdn-ilehigh.nitrocdn.com/BGxrBbJVksFSOyUDWOaZUYLzeGAJsCdl/assets/images/optimized/rev-9f664d1/gitm.goel.edu.in/wp-content/uploads/2026/03/DSC_5918.JPG.jpeg" class="mem-img"><p>Performance</p></div>
+                <div class="gallery-card"><img src="https://cdn-ilehigh.nitrocdn.com/BGxrBbJVksFSOyUDWOaZUYLzeGAJsCdl/assets/images/optimized/rev-9f664d1/gitm.goel.edu.in/wp-content/uploads/2026/03/DSC_5753.JPG-2048x1365.jpeg" class="mem-img"><p>Prizes-Presentation</p></div>
+            </div>
+        </section>
+    </div>
+</div>
+
+
+<div id="ai" class="tab-content">
+    
+    <div class="chat-container">
+        <div class="header">🎓 GITM Student Helpdesk</div>
+        <div class="messages-area" id="chatBox">
+            <div class="msg bot">Welcome, Student! You can type your query or use the mic icon to speak. I will reply here in text.</div>
+        </div>
+        <div id="typing" class="typing" style="padding-left: 20px;">AKTU Bot is thinking...</div>
+        
+        <div class="input-container">
+            <input type="text" id="userInput" placeholder="Ask about results, exams, or fees...">
+            <button class="btn-voice" onclick="startVoiceRecognition()">🎤</button>
+            <button class="btn-send" onclick="handleSend()">Send</button>
+        </div>
+    </div>
+</div>
+
+
+
+<div id = "academic" class="tab-content">
+
+
+    <div class="academic-portal">
+
+        <!-- HEADER -->
+        <div class="main-header2">
+            <h1>Academic Resources</h1>
+            <div class="primary-buttons">
+                <button class="btn-main" onclick="selectMode('All')">All Materials</button>
+                <button class="btn-main" onclick="selectMode('Syllabus')">Syllabus</button>
+                <button class="btn-main" onclick="selectMode('PYQs')">PYQs</button>
+                <button class="btn-main" onclick="selectMode('Notes')">Notes</button>
+            </div>
+        </div>
+
+        <!-- COURSE -->
+        <div id="course-list" class="hidden">
+            <h3 id = "course-title">Select Course</h3>
+            <div class="course-grid">
+                <button onclick="showYears('B.Tech')">B.Tech</button>
+                <button onclick="showYears('M.Tech')">M.Tech</button>
+                <button onclick="showYears('Diploma')">Diploma</button>
+                <button onclick="showYears('BCA')">BCA</button>
+                <button onclick="showYears('B.Pharm')">B.Pharm</button>
+                <button onclick="showYears('D.Pharm')">D.Pharm</button>
+                <button onclick="showYears('M.Pharm')">M.Pharm</button>
+                <button onclick="showYears('BAMS')">BAMS</button>
+                <button onclick="showYears('BBA')">BBA</button> 
+                <button onclick="showYears('MBA')">MBA</button>
+                <button onclick="showYears('B.Com / B.Com(Hons)')">B.Com / B.Com(Hons)</button>
+
+            </div>
+        </div>
+
+        <!-- YEAR -->
+        <div id="year-list" class="hidden">
+            <h3>Select Year</h3>
+            <div id="years" class="grid"></div>
+            <button class="back-btn" onclick="backToCourses()">← Back</button>
+        </div>
+
+        <!-- BRANCH -->
+        <div id="branch-list" class="hidden">
+            <h3>Select Branch</h3>
+            <div id="branches" class="grid"></div>
+            <button class="back-btn" onclick="backToYears()">← Back</button>
+        </div>
+
+        <!-- FILES -->
+
+
+        <div id="notes-list" class="hidden">
+            <h3 id="course-name-title">Files</h3>
+            <ul id="file-links"></ul>
+            <button class="back-btn" onclick="backToBranches()">← Back</button>
+
+        </div>
+    </div>
+
+    <div class = "Edu-image">
+        <div class = "image-content"> <img src="https://media.istockphoto.com/id/2105091005/photo/young-student-taking-notes-while-e-learning-on-laptop-at-the-university.jpg?s=612x612&w=0&k=20&c=5AoTWNFmHm-HeQfx0FzB3LPm3MKQXgokYelEvmC_47E=" alt="Edu Image"> </div>
+        <div class = "image-content"> <img src="https://media.istockphoto.com/id/2150019619/photo/young-man-studying-at-home-with-headphones-and-laptop.jpg?s=612x612&w=0&k=20&c=wn7MLAiB7V3z2WWn1oP92sX0Do7PXM4JxvfEKfMnxPM=" alt="Edu Image"> </div>
+    </div>
+
+</div>
+
+<div id = "circular" class = "tab-content">
+    <div class="topbar">
+        <div class="top-left">
+            <h2>📢 College Circular Dashboard</h2>
+            <p>Welcome back, Student</p>
+        </div>
+
+        <div class="top-actions">
+           
+            <div class="notification-box">
+                <span class="bell">🔔</span>
+                <span class="badge-count">3</span>
+            </div>
+
+            <div class="profile-box">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_1SxGT2br429gS0cM6LNCnYBqS8pXyRgyc7b3-m3Ju_HX03WSVp0cQH6t&s=10" alt="Profile">
+            </div>
+        </div>
+    </div>
+    
+
+
+    <div id="circularDashboard">
+
+        <div class="dashboard-header">
+            <h1>Latest Circulars</h1>
+            <p>Stay updated with important notices</p>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-card total-card">
+                <h2 id="totalCount">0</h2>
+                <p>Total Circulars</p>
+            </div>
+
+            <div class="stat-card urgent-card">
+                <h2 id="urgentCount">0</h2>
+                <p>Urgent</p>
+            </div>
+
+            <div class="stat-card important-card">
+                <h2 id="importantCount">0</h2>
+                <p>Important</p>
+            </div>
+        </div>
+
+        <div class="main-content">
+
+            <div class="toolbar">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search Circular">
+                    <button>Search</button>
+                </div>
+
+                <select id="circularFilter">
+                    <option value="all">All Circulars</option>
+                    <option value="urgent">Urgent</option>
+                    <option value="important">Important</option>
+                    <option value="normal">Normal</option>
+                </select>
+            </div>
+
+            <table id="circularTable">
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>Title</th>
+                        <th>Date</th>
+                        <th>Priority</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="circularTableBody"></tbody>
+            </table>
+
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span id="closeBtn">&times;</span>
+            <h2 id="modalTitle">Circular Details</h2>
+            <p id="modalSubject"></p>
+            <p id="modalDate"></p>
+            <p id="modalPriority"></p>
+            <div id="modalMessage"></div>
+            <div id="modalAttachment" style="margin-top:12px;font-weight:600;"></div>
+        </div>
+    </div>
+</div>
+
+<div id="achievement" class="tab-content">
+    <div class="achievement">
+
+        <div class="main-header2">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_1SxGT2br429gS0cM6LNCnYBqS8pXyRgyc7b3-m3Ju_HX03WSVp0cQH6t&s=10" alt="Placement">
+            
+
+            <div class="header-text">
+                <h1>Placement Drives</h1>
+                <p>Building Careers, Creating Opportunities</p>
+            </div>
+            <img src="https://gitm.goel.edu.in/wp-content/uploads/elementor/thumbs/nba-rhoh9igog02rygto1ixeg7l6nl7uk8vwrfra60dfky.png" alt="NBA Logo">
+            
+        </div>
+ 
+    </div>
+    <div class="dashboard">
+
+        <h1>Placement Dashboard</h1>
+
+            <!-- Top Cards -->
+        <div class="stats-grid">
+            <div class="card">Institutes <span>15</span></div>
+            <div class="card">Students <span>7500</span></div>
+            <div class="card">Companies <span>150</span></div>
+            <div class="card">Jobs <span>56</span></div>
+            <div class="card">Placement Drives <span>14</span></div>
+            <div class="card">Job Openings <span>350</span></div>
+            <div class="card">Applications <span>1000</span></div>
+            <div class="card">Students Placed <span>200</span></div>
+        </div>
+
+            <!-- Package Cards -->
+        <div class="package-grid">
+            <div class="package-card">Highest Package <span>45 LPA</span></div>
+            <div class="package-card">Average Package <span>15 LPA</span></div>
+            <div class="package-card">Median Package <span>18 LPA</span></div>
+            <div class="package-card">Lowest Package <span>9 LPA</span></div>
+        </div>
+
+            <!-- Charts -->
+        <div class="charts">
+            <div class="chart-box">
+                <canvas id="pieChart"></canvas>
+            </div>
+            <div class="chart-box">
+                <canvas id="barChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+    <div class="career-section">
+    <h1>CAREER SUPPORT OPPORTUNITIES</h1>
+    <h2>THE SUPPORT YOUR JOURNEY NEEDS!</h2>
+
+    <div class="career-cards">
+
+        <div class="career-card">
+            <img src="https://vedankatech.com/wp-content/uploads/2023/09/corporate-1.jpg" alt="">
+            <h3>CORPORATE CONNECT PROGRAMME</h3>
+            <p>We have incorporated many agreements with reputed companies to support student careers.</p>
+        </div>
+
+        <div class="career-card">
+            <img src="https://img.freepik.com/premium-vector/internship-job-training-infographic-with-illustrated-elements_23-2148725560.jpg" alt="">
+            <h3>INTERNSHIPS & ON-JOB TRAININGS</h3>
+            <p>Students get opportunities for internships and on-job trainings during their course.</p>
+        </div>
+
+        <div class="career-card">
+            <img src="https://gitm.goel.edu.in/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-18-at-11.35.08-768x644.jpeg" alt="">
+            <h3>TRAINING & PLACEMENT DEPARTMENT</h3>
+            <p>The T&P department works throughout the year for student placement opportunities.</p>
+        </div>
+
+    </div>
+</div>
+
+    
+</div>
+
+<footer>
+    <div class="foot-panel1" id="backToTop">
+        Back to Top
+    </div>
+
+    <div class="foot-panel2">
+        <ul>
+            <p>Academics</p>
+            <a href="#">Admissions 2026</a>
+            <a href="#">Academic Calendar</a>
+            <a href="#">Departments</a>
+            <a href="#">Syllabus & Notes</a>
+            <a href="#">Library Resources</a>
+        </ul>
+        <ul>
+            <p>Student Corner</p>
+            <a href="#">Examination Results</a>
+            <a href="#">Attendance Portal</a>
+            <a href="#">UP Scholarship Info</a>
+            <a href="#">Training & Placement</a>
+            <a href="#">Alumni Association</a>
+        </ul>
+        <ul>
+            <p>Important Links</p>
+            <a href="https://aktu.ac.in" target="_blank">AKTU Official Website</a>
+            <a href="#">ERP Login</a>
+            <a href="#">Anti-Ragging Policy</a>
+            <a href="#">Digital Initiatives</a>
+        </ul>
+        <ul>
+            <p>Contact Us</p>
+            <a> Faizabad Road, Lucknow</a>
+            <a> +91 9793445559</a>
+            <a> info@goel.edu.in</a>
+            <a href="#">Careers @ GITM</a>
+        </ul>
+    </div>
+
+    
+
+    <div class="foot-panel4">
+        <div class="pages">
+            <a href="#">Terms & Conditions</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Disclaimer</a>
+        </div>
+        <div class="copy-right">
+            © 2026 Goel Institute of Technology & Management | Affiliated to AKTU
+        </div>
+    </div>
+</footer>
+</main>
+   <script src="script.js"></script>
+   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+   <script>
+        function escapeHTML(value) {
+            return String(value || '').replace(/[&<>"'`]/g, function (char) {
+                return {
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#39;',
+                    '`': '&#96;'
+                }[char];
+            });
+        }
+
+        async function parseJSONSafe(response) {
+            const text = await response.text();
+            if (!text) return {};
+            try {
+                return JSON.parse(text);
+            } catch {
+                return {};
+            }
+        }
+
+        function renderStudentCirculars(circulars) {
+            const tbody = document.getElementById('circularTableBody');
+            const totalCount = document.getElementById('totalCount');
+            const urgentCount = document.getElementById('urgentCount');
+            const importantCount = document.getElementById('importantCount');
+            const filter = document.getElementById('circularFilter').value;
+
+            const filtered = circulars.filter(c => {
+                if (filter === 'all') return true;
+                return String(c.priority || 'Normal').toLowerCase() === filter;
+            });
+
+            totalCount.textContent = circulars.length;
+            urgentCount.textContent = circulars.filter(c => String(c.priority || 'Normal').toLowerCase() === 'urgent').length;
+            importantCount.textContent = circulars.filter(c => String(c.priority || 'Normal').toLowerCase() === 'important').length;
+
+            window.studentCircularData = filtered.slice().reverse();
+
+            if (!window.studentCircularData.length) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:16px;">No circulars available yet.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = window.studentCircularData.map((circular, index) => `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${escapeHTML(circular.title)}</nobr></td>
+                    <td>${escapeHTML(circular.date || '--')}</td>
+                    <td><span class="${escapeHTML(String(circular.priority || 'Normal').toLowerCase())}">${escapeHTML(circular.priority || 'Normal')}</span></td>
+                    <td><button type="button" class="view-btn" data-circular-index="${index}">View</button></td>
+                </tr>
+            `).join('');
+        }
+
+        function showCircularDetails(index) {
+            const circular = window.studentCircularData?.[index];
+            if (!circular) return;
+            document.getElementById('modalTitle').textContent = circular.title || 'Circular Details';
+            document.getElementById('modalSubject').textContent = `Subject: ${circular.subject || 'N/A'}`;
+            document.getElementById('modalDate').textContent = circular.date ? `Date: ${circular.date}` : '';
+            document.getElementById('modalPriority').textContent = `Priority: ${circular.priority || 'Normal'}`;
+            document.getElementById('modalMessage').textContent = circular.message || '';
+            const attachment = document.getElementById('modalAttachment');
+            if (circular.file?.storedName) {
+                attachment.innerHTML = `Attachment: <a href="/pdf/${encodeURIComponent(circular.file.storedName)}" target="_blank" rel="noopener">${escapeHTML(circular.file.originalName || 'Open file')}</a>`;
+            } else {
+                attachment.textContent = 'No attachment.';
+            }
+            document.getElementById('modal').style.display = 'block';
+        }
+
+        async function loadStudentCirculars() {
+            try {
+                const response = await fetch('/circulars');
+                const data = await parseJSONSafe(response);
+                if (!response.ok) throw new Error(data.error || 'Unable to load circulars.');
+                window.originalStudentCirculars = data.circulars || [];
+                renderStudentCirculars(window.originalStudentCirculars);
+            } catch (error) {
+                document.getElementById('circularTableBody').innerHTML = `<tr><td colspan="5" style="color:#c0392b;text-align:center;padding:16px;">${escapeHTML(error.message)}</td></tr>`;
+            }
+        }
+
+        function formatPlacementValue(value, fallback = '0') {
+            if (value === null || value === undefined || String(value).trim() === '') {
+                return fallback;
+            }
+            return String(value);
+        }
+
+        function renderPlacementDashboard(record) {
+            const statsCards = Array.from(document.querySelectorAll('.stats-grid .card'));
+            const packageCards = Array.from(document.querySelectorAll('.package-grid .package-card'));
+            const values = {
+                institutes: record?.institutes || '0',
+                students: record?.students || '0',
+                companies: record?.companies || '0',
+                jobs: record?.jobs || '0',
+                placement_drives: record?.placement_drives || '0',
+                job_openings: record?.job_openings || '0',
+                applications: record?.applications || '0',
+                students_placed: record?.students_placed || '0',
+                highest_package: record?.highest_package || 'N/A',
+                average_package: record?.average_package || 'N/A',
+                median_package: record?.median_package || 'N/A',
+                lowest_package: record?.lowest_package || 'N/A'
+            };
+
+            const statLabels = ['Institutes', 'Students', 'Companies', 'Jobs', 'Placement Drives', 'Job Openings', 'Applications', 'Students Placed'];
+            const statKeys = ['institutes', 'students', 'companies', 'jobs', 'placement_drives', 'job_openings', 'applications', 'students_placed'];
+            const packageLabels = ['Highest Package', 'Average Package', 'Median Package', 'Lowest Package'];
+            const packageKeys = ['highest_package', 'average_package', 'median_package', 'lowest_package'];
+
+            statsCards.forEach((card, index) => {
+                const key = statKeys[index];
+                card.innerHTML = `${statLabels[index]} <span>${formatPlacementValue(values[key], '0')}</span>`;
+            });
+
+            packageCards.forEach((card, index) => {
+                const key = packageKeys[index];
+                card.innerHTML = `${packageLabels[index]} <span>${formatPlacementValue(values[key], 'N/A')}</span>`;
+            });
+
+            renderPlacementCharts(values);
+        }
+
+        function renderPlacementCharts(values) {
+            const placed = Number(values.students_placed) || 0;
+            const totalStudents = Number(values.students) || 0;
+            const notPlaced = Math.max(totalStudents - placed, 0);
+
+            if (window.placementPieChart) {
+                window.placementPieChart.destroy();
+            }
+            if (window.placementBarChart) {
+                window.placementBarChart.destroy();
+            }
+
+            window.placementPieChart = new Chart(document.getElementById('pieChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Placed', 'Not Placed'],
+                    datasets: [{
+                        data: [placed, notPlaced],
+                        backgroundColor: ['orange', '#1e3a8a']
+                    }]
+                }
+            });
+
+            window.placementBarChart = new Chart(document.getElementById('barChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['Placed', 'Openings', 'Applications'],
+                    datasets: [{
+                        label: 'Placement Metrics',
+                        data: [placed, Number(values.job_openings) || 0, Number(values.applications) || 0],
+                        backgroundColor: ['#2563eb', '#06b6d4', '#22c55e']
+                    }]
+                }
+            });
+        }
+
+        async function loadPlacementDashboard() {
+            try {
+                const response = await fetch('/placement-data');
+                const data = await parseJSONSafe(response);
+                if (!response.ok) throw new Error(data.error || 'Unable to load placement data.');
+                const records = data.placementData || [];
+                const latestRecord = records.length ? records[records.length - 1] : null;
+                renderPlacementDashboard(latestRecord);
+            } catch (error) {
+                console.error(error);
+                renderPlacementDashboard(null);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const filter = document.getElementById('circularFilter');
+            if (filter) {
+                filter.addEventListener('change', () => {
+                    renderStudentCirculars(window.originalStudentCirculars || []);
+                });
+            }
+
+            document.getElementById('circularTable').addEventListener('click', function (event) {
+                if (event.target.classList.contains('view-btn')) {
+                    const index = Number(event.target.dataset.circularIndex);
+                    showCircularDetails(index);
+                }
+            });
+
+            loadStudentCirculars();
+            loadPlacementDashboard();
+        });
+
+   </script>
+</body>
+</html>
+
+
